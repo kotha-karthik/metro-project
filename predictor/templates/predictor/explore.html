@@ -1,0 +1,39 @@
+{% extends "predictor/base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>📊 Explore Hyderabad Metro Dataset</h1>
+<p style="text-align:center;">Below are the first 5 records from the dataset for preview.</p>
+
+<div style="margin-top:30px;background:rgba(255,255,255,0.1);padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.3);overflow-x:auto;">
+    {{ sample_data|safe }}
+</div>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        color: white;
+        font-size: 0.95rem;
+        text-align: left;
+    }
+    th {
+        background-color: #1565c0;
+        color: #fff;
+        padding: 10px;
+        position: sticky;
+        top: 0;
+    }
+    td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    tr:nth-child(even) {
+        background-color: rgba(255,255,255,0.05);
+    }
+    tr:hover {
+        background-color: rgba(255,255,255,0.15);
+    }
+</style>
+
+{% endblock %}

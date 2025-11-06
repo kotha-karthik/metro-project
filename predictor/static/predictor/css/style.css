@@ -1,0 +1,131 @@
+/* ========== GENERAL ========== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7fc;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #003366, #00509e);
+    color: white;
+    height: 100vh;
+    padding: 20px;
+    position: fixed;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar h2 {
+    text-align: center;
+    color: #ffcc00;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border-radius: 6px;
+    transition: background 0.3s, padding-left 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #0066cc;
+    padding-left: 20px;
+}
+
+/* ========== MAIN CONTENT ========== */
+.content {
+    margin-left: 260px;
+    padding: 30px 40px;
+}
+
+h1, h2, h3 {
+    color: #003366;
+}
+
+p {
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ========== TABLES ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th, table td {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+table th {
+    background: #003366;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* ========== BUTTONS ========== */
+button, .btn {
+    padding: 10px 20px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #00509e;
+}
+
+/* ========== FORMS ========== */
+select, input[type="date"] {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin: 5px;
+}
+
+/* ========== RESULT BOX ========== */
+.result {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-top: 15px;
+}
+
+/* ========== CHART CONTAINERS ========== */
+canvas {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* ========== LOGOUT PAGE ========== */
+.logout-msg {
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border-radius: 10px;
+    margin-top: 100px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}

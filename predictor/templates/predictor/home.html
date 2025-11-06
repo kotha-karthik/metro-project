@@ -1,0 +1,90 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+
+<h1>🚇 Hyderabad Metro Lines Overview</h1>
+
+
+<div class="line-container">
+    <div class="line red-line">
+        <h2>🔴 Red Line</h2>
+        <p>Miyapur ➜ LB Nagar</p>
+        <ul>
+            <li>Miyapur</li>
+            <li>Kukatpally</li>
+            <li>Ameerpet</li>
+            <li>Dilsukhnagar</li>
+            <li>LB Nagar</li>
+        </ul>
+    </div>
+
+    <div class="line blue-line">
+        <h2>🔵 Blue Line</h2>
+        <p>Nagole ➜ Raidurg</p>
+        <ul>
+            <li>Nagole</li>
+            <li>Begumpet</li>
+            <li>Ameerpet</li>
+            <li>Panjagutta</li>
+            <li>Raidurg</li>
+        </ul>
+    </div>
+
+    <div class="line green-line">
+        <h2>🟢 Green Line</h2>
+        <p>Parade Ground ➜ MG Bus Station</p>
+        <ul>
+            <li>Parade Ground</li>
+            <li>Secunderabad</li>
+            <li>Gandhi Hospital</li>
+            <li>Sultan Bazaar</li>
+            <li>MG Bus Station</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+.line-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.line {
+    width: 28%;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease-in-out;
+}
+
+.line:hover {
+    transform: scale(1.05);
+}
+
+.red-line {
+    background: linear-gradient(135deg, #d32f2f, #ff6659);
+}
+
+.blue-line {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+}
+
+.green-line {
+    background: linear-gradient(135deg, #388e3c, #81c784);
+}
+
+.line ul {
+    list-style: none;
+    padding: 0;
+}
+
+.line li {
+    padding: 5px;
+    font-size: 1rem;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "predictor/base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>📈 Real-Time Analysis Dashboard</h1>
+<p style="text-align:center;">Explore metro passenger trends with interactive charts and filters.</p>
+
+<!-- 🔹 Filters Section -->
+<form method="GET" style="display:flex;justify-content:center;align-items:center;gap:15px;margin:20px 0;">
+    <div>
+        <label>From Date:</label>
+        <input type="date" name="start_date" value="{{ start_date|default:'' }}" style="padding:6px;border-radius:6px;border:none;">
+    </div>
+    <div>
+        <label>To Date:</label>
+        <input type="date" name="end_date" value="{{ end_date|default:'' }}" style="padding:6px;border-radius:6px;border:none;">
+    </div>
+    <div>
+        <label>Select Graph:</label>
+        <select name="chart" style="padding:6px;border-radius:6px;">
+            <option value="all" {% if chart == "all" %}selected{% endif %}>All Charts</option>
+            <option value="1" {% if chart == "1" %}selected{% endif %}>Top 10 Stations by Passenger Count</option>
+            <option value="2" {% if chart == "2" %}selected{% endif %}>Average Passengers by Metro Line</option>
+            <option value="3" {% if chart == "3" %}selected{% endif %}>Passenger Flow Over Time</option>
+            <option value="4" {% if chart == "4" %}selected{% endif %}>Passenger Count vs Weather</option>
+            <option value="5" {% if chart == "5" %}selected{% endif %}>Passenger Distribution During Events</option>
+            <option value="6" {% if chart == "6" %}selected{% endif %}>Feature Correlation Heatmap</option>
+            <option value="7" {% if chart == "7" %}selected{% endif %}>Average Passengers per Day of Week</option>
+        </select>
+    </div>
+    <button type="submit" style="background-color:#1976d2;color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">Apply</button>
+</form>
+
+<!-- 🔹 Graph Display Section -->
+<div id="graphs" style="margin-top:30px;">
+    {% if charts %}
+        {% for chart in charts %}
+            <div style="margin-bottom:60px;">
+                {{ chart|safe }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;margin-top:30px;">No data available for the selected filters.</p>
+    {% endif %}
+</div>
+
+<style>
+    select, input[type="date"] {
+        background: #0a2342;
+        color: white;
+    }
+    h1 {
+        color: #fff;
+    }
+    #graphs div {
+        border-radius: 12px;
+        background: rgba(255,255,255,0.08);
+        padding: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+</style>
+
+{% endblock %}

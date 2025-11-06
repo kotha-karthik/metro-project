@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hyderabad Metro Project</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a2342, #2ca8c2);
+            color: white;
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Sidebar layout for internal pages */
+        .main-container {
+            display: flex;
+            flex-wrap: nowrap;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e0f7fa;
+            text-decoration: none;
+            margin: 10px 0;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.08);
+            min-height: 100vh;
+            overflow-x: auto;
+        }
+
+        /* Landing Page Styling */
+        .landing {
+            text-align: center;
+            padding: 50px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .landing h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .landing p {
+            font-size: 1.2rem;
+            color: #d0efff;
+            margin-bottom: 40px;
+        }
+
+        .landing img {
+            width: 80%;
+            max-width: 1000px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .landing img:hover {
+            transform: scale(1.03);
+        }
+
+        .explore-btn {
+            margin-top: 40px;
+            padding: 14px 32px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .explore-btn:hover {
+            background-color: #125ca1;
+        }
+
+        @media (max-width: 768px) {
+            .landing h1 {
+                font-size: 2rem;
+            }
+            .landing img {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    {% if request.path == '/' %}
+        <!-- Landing Page -->
+        <div class="landing">
+            <h1>Hyderabad Metro Project</h1>
+            <p>AI-Powered Passenger Count Prediction and Real-Time Analysis</p>
+
+            <img src="{% static 'predictor/images/metromap.jpg' %}" alt="Metro Route Map">
+
+            <form action="{% url 'home' %}">
+                <button type="submit" class="explore-btn">Explore</button>
+            </form>
+        </div>
+
+    {% else %}
+        <!-- Internal Dashboard Layout -->
+        <div class="main-container">
+            <div class="sidebar">
+                <h2>🚇 Metro Dashboard</h2>
+                <a href="{% url 'home' %}">🏠 Home</a>
+                <a href="{% url 'explore_data' %}">📊 Explore Data</a>
+                <a href="{% url 'real_time_analysis' %}">📈 Real-Time Analysis</a>
+                <a href="{% url 'train_model' %}">🧠 Train Model</a>
+                <a href="{% url 'prediction' %}">🚉 Prediction</a>
+                <a href="{% url 'logout' %}">🚪 Logout</a>
+            </div>
+
+            <div class="main-content">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    {% endif %}
+
+</body>
+</html>

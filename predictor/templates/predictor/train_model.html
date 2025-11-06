@@ -1,0 +1,44 @@
+{% extends "predictor/base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>🧠 Train & Evaluate Models</h1>
+<p style="text-align:center;">Below are the evaluation results for all trained models.</p>
+
+<div style="display:flex;justify-content:center;margin-top:40px;">
+  <div style="background:rgba(255,255,255,0.1);padding:25px 50px;border-radius:15px;width:70%;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+    <h2 style="text-align:center;">Model Performance Summary</h2>
+
+    <table style="width:100%;border-collapse:collapse;margin-top:20px;color:white;">
+      <tr style="background-color:rgba(255,255,255,0.2);">
+        <th style="padding:10px;">Model</th>
+        <th style="padding:10px;">R² Score</th>
+        <th style="padding:10px;">MAE</th>
+        <th style="padding:10px;">MSE</th>
+      </tr>
+      {% for model, vals in metrics.items %}
+      <tr {% if model == best_model %}style="background-color:rgba(0,255,0,0.2);" {% endif %}>
+        <td style="padding:10px;text-align:center;">{{ model }}</td>
+        <td style="padding:10px;text-align:center;">{{ vals.R2_Score|floatformat:3 }}</td>
+        <td style="padding:10px;text-align:center;">{{ vals.MAE|floatformat:3 }}</td>
+        <td style="padding:10px;text-align:center;">{{ vals.MSE|floatformat:3 }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3 style="text-align:center;margin-top:20px;color:#00e676;">
+      ✅ Best Model: {{ best_model }}
+    </h3>
+  </div>
+</div>
+
+{% if graph_html %}
+<div style="margin-top:50px;text-align:center;">
+  <h2>📊 Performance Comparison</h2>
+  <div style="width:85%;margin:auto;">
+    {{ graph_html|safe }}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "predictor/base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>🚆 Passenger Flow Prediction</h1>
+<p style="text-align:center;">Predict passenger count using the <b>XGBoost</b> model — select your parameters below.</p>
+
+<form method="POST" style="display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:30px;">
+    {% csrf_token %}
+
+    <label><b>From Station:</b></label>
+    <select name="from_station" required style="padding:8px;border-radius:8px;width:200px;">
+        <option value="">-- Select --</option>
+        {% for s in stations %}
+            <option value="{{ s }}" {% if request.POST.from_station == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+
+    <label><b>To Station:</b></label>
+    <select name="to_station" required style="padding:8px;border-radius:8px;width:200px;">
+        <option value="">-- Select --</option>
+        {% for s in stations %}
+            <option value="{{ s }}" {% if request.POST.to_station == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+
+    <label><b>Weather:</b></label>
+    <select name="weather" required style="padding:8px;border-radius:8px;width:200px;">
+        <option value="">-- Select --</option>
+        {% for w in weather_options %}
+            <option value="{{ w }}" {% if request.POST.weather == w %}selected{% endif %}>{{ w }}</option>
+        {% endfor %}
+    </select>
+
+    <label><b>Event Type:</b></label>
+    <select name="event" required style="padding:8px;border-radius:8px;width:200px;">
+        <option value="">-- Select --</option>
+        {% for e in event_options %}
+            <option value="{{ e }}" {% if request.POST.event == e %}selected{% endif %}>{{ e }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" style="background-color:#1976d2;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;">Predict</button>
+</form>
+
+{% if result %}
+    <div style="margin-top:40px;text-align:center;">
+        <h2>🧾 Predicted Passenger Flow: <span style="color:#00e676;">{{ result }}</span></h2>
+       
+    </div>
+{% elif error %}
+    <p style="color:#ff4444;text-align:center;margin-top:20px;">{{ error }}</p>
+{% endif %}
+
+{% endblock %}
